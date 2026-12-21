@@ -1,0 +1,20 @@
+--- a/scripts/steamos/launch-service.sh
++++ b/scripts/steamos/launch-service.sh
+@@ -11,7 +11,7 @@
+ BROWSER_MODE="${3:-app}"
+ DATA_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}"
+ PROFILE_DIR="${DATA_HOME}/streamhub-deck/profiles/${SERVICE_ID}"
+-CHROME_UA="${STREAMHUB_CHROME_UA:-Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36}"
++CHROME_UA="${STREAMHUB_CHROME_UA:-}"
+ 
+ mkdir -p "${PROFILE_DIR}"
+ 
+@@ -62,7 +62,7 @@
+     "${SERVICE_URL}"
+   )
+ else
+-  if [[ "${SERVICE_ID}" != "crunchyroll" ]]; then
++  if [[ "${SERVICE_ID}" != "crunchyroll" && -n "${CHROME_UA}" ]]; then
+     common_args+=(
+       "--user-agent=${CHROME_UA}"
+     )
