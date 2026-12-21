@@ -1,0 +1,10 @@
+--- a/scripts/steamos/launch-service.sh
++++ b/scripts/steamos/launch-service.sh
+@@ -47,6 +47,7 @@
+   "--window-position=0,0"
+   "--window-size=${BROWSER_WINDOW_SIZE}"
+   "--hide-scrollbars"
++  "--ozone-platform-hint=auto"
+   "--autoplay-policy=no-user-gesture-required"
+   "--enable-features=MediaDrmPreprovisioning"
+   "--disable-features=Translate,PrivacySandboxSettings4,MediaRouter"
