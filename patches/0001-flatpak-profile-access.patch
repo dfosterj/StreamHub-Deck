@@ -1,0 +1,11 @@
+--- a/scripts/steamos/launch-service.sh
++++ b/scripts/steamos/launch-service.sh
+@@ -75,7 +75,7 @@
+ launch_flatpak() {
+   local app_id="$1"
+   if flatpak info "${app_id}" >/dev/null 2>&1; then
+-    exec flatpak run "${app_id}" "${common_args[@]}" "${launch_target_args[@]}"
++    exec flatpak run "--filesystem=${PROFILE_DIR}" "${app_id}" "${common_args[@]}" "${launch_target_args[@]}"
+   fi
+ }
+ 
